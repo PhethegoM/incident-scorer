@@ -156,8 +156,34 @@ def score_text(text: str) -> Dict[str, Any]:
     """
     model_score = predict_with_model(text)
     entities = extract_entities(text)
+
     explanation = {
         "method": "embed_lr" if EMBEDDER is not None and CLF is not None else "rule_based",
         "keywords": [k for k in KEYWORDS.keys() if k in text.lower()],
     }
-    return {"score": float(model_score), "entities": entities, "explain": explanation}
+    return {"score": float(model_score), "entities": entities, "explanation": explanation}
+
+
+def explain_score(text: str) -> Dict[str, Any]:
+    """
+    Return a detailed breakdown of the score contributions for a given text.
+
+    Args:
+        text (str): The incident report text to evaluate.
+
+    Returns:
+        Dict[str, Any]: Contains raw_score, normalized score (0..1),
+                        and a breakdown of contributions per keyword/pattern.
+    """
+    text_l = text.lower()
+    contributions = {}
+    total = 0.0
+    for k, w in KEYWORDS.items():
+        if k in text_l:
+            contributions[k] = w
+            total += w
+    if SUSPECT_PATTERN.search(text):
+        contributions["suspect_pattern"] = 1.0
+        total += 1.0
+    normalized = min(1.0, total / 3.0)
+    return {"raw_score": total, "normalized": normalized, "contributions": contributions}

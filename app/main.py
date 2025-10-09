@@ -13,7 +13,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional
-from .scorer import score_text, extract_entities
+from .scorer import score_text, extract_entities, explain_score
 
 app = FastAPI(title="Incident Credibility Scorer")
 
@@ -87,7 +87,16 @@ async def score(req: ScoreRequest):
     On errors the endpoint returns a 500 with the exception text (demo-only).
     """
     try:
+        # get generic score
         out = score_text(req.text)
+
+        # # get detailed explanation
+        # explanation = explain_score(req.text)
+        #
+        # # merge results
+        # out.update({
+        #     "explanation": explanation
+        # })
         return out
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
