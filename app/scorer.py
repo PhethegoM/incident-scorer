@@ -85,7 +85,7 @@ def simple_score(text: str) -> float:
             score += w
     if SUSPECT_PATTERN.search(text):
         score += 1.0
-    return min(1.0, score / 5.0)
+    return min(1.0, score / 3.0)
 
 
 def predict_with_model(text: str) -> float:
