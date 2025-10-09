@@ -25,6 +25,7 @@ import json
 from pathlib import Path
 from sklearn.metrics import precision_score, recall_score, f1_score, roc_auc_score, confusion_matrix
 from app.scorer import score_text
+from app.scorer import score_text
 
 DATA_PATH = Path(__file__).parents[1] / 'data' / 'labels.jsonl'
 
