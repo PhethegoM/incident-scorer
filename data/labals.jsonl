@@ -1,0 +1,10 @@
+{"text": "I got kidnapped near Rosebank mall. He was driving a blue polo.", "label": 1, "incident_type": "kidnap", "timestamp":"2025-08-30T20:15:00Z", "source":"twitter"}
+{"text": "There was an assault at Parkview around 11pm. Two men in a red bakkie.", "label": 1, "incident_type": "assault", "timestamp":"2025-08-31T01:20:00Z", "source":"telegram"}
+{"text": "Amazing deals at Rosebank mall today! Great shopping.", "label": 0, "incident_type": "other", "timestamp":"2025-08-20T12:00:00Z", "source":"instagram"}
+{"text": "Someone snatched my phone on the corner of Main and 5th. Be careful.", "label": 1, "incident_type": "robbery", "timestamp":"2025-07-15T18:30:00Z", "source":"facebook"}
+{"text": "I heard a rumour that the mall is closing next week, anyone confirm?", "label": 0, "incident_type": "rumour", "timestamp":"2025-08-10T09:00:00Z", "source":"twitter"}
+{"text": "Beware of a blue Vivo car often seen near Rosebank that chases women.", "label": 1, "incident_type": "stalking", "timestamp":"2025-08-01T19:00:00Z", "source":"anonymous"}
+{"text": "Concert was amazing last night, met so many friends.", "label": 0, "incident_type": "other", "timestamp":"2025-03-12T06:00:00Z", "source":"instagram"}
+{"text": "He tried to grab me near the taxi rank, wearing a white sedan with no plates.", "label": 1, "incident_type": "harassment", "timestamp":"2025-06-02T22:10:00Z", "source":"whatsapp"}
+{"text": "My friend said someone got pickpocketed at the market, not sure when.", "label": 0, "incident_type": "unverified_report", "timestamp":"2025-04-11T14:00:00Z", "source":"whatsapp"}
+{"text": "Multiple people reported that a man in a white sedan tried to grab a girl near the bridge.", "label": 1, "incident_type": "kidnap_attempt", "timestamp":"2025-01-27T19:40:00Z", "source":"telegram"}
