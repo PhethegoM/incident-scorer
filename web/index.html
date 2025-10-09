@@ -1,10 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <meta charset="utf-8"/>
+    <title>Incident Credibility Scorer — Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 760px; margin: 40px auto; }
+        textarea { width:100%; height:120px; }
+        .card { padding:12px; border:1px solid #ddd; border-radius:8px; margin-top:12px; }
+        .score { font-size: 24px; font-weight:700; }
+        .badge { display:inline-block; padding:6px 10px; border-radius:12px; margin-left:8px; }
+        pre { background:#f7f7f7; padding:8px; border-radius:6px; }
+        button { padding:8px 12px; }
+    </style>
 </head>
 <body>
+<h1>Incident Credibility Scorer — Demo</h1>
+<p>Paste a social post or report below and click <b>Score</b>. (CORS enabled for local demo)</p>
+<textarea id="text">I got kidnapped near Rosebank mall. He was driving a blue polo.</textarea>
+<div style="margin-top:10px;">
+    <button id="btn">Score</button>
+    <span id="status" style="margin-left:10px;"></span>
+</div>
+<div id="result" class="card" style="display:none;">
+    <div class="score" id="scoreVal">Score: -</div>
+    <div id="badge"></div>
+    <h4>Entities</h4>
+    <pre id="entities"></pre>
+    <h4>Explain</h4>
+    <pre id="explain"></pre>
+</div>
 
+<script>
+    const API = "http://localhost:8001/score";
+    document.getElementById('btn').addEventListener('click', async () => {
+        const text = document.getElementById('text').value;
+        document.getElementById('status').textContent = 'scoring...';
+        try {
+            const resp = await fetch(API, {
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body: JSON.stringify({text})
+            });
+            const j = await resp.json();
+            document.getElementById('status').textContent = '';
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('scoreVal').textContent = 'Score: ' + (j.score||0).toFixed(2);
+            document.getElementById('entities').textContent = JSON.stringify(j.entities || {}, null, 2);
+            document.getElementById('explain').textContent = JSON.stringify(j.explain || {}, null, 2);
+            const badge = document.getElementById('badge');
+            const s = j.score || 0;
+            badge.textContent = s >= 0.8 ? 'HIGH RISK' : s >= 0.5 ? 'MEDIUM RISK' : 'LOW RISK';
+            badge.className = 'badge';
+            if (s >= 0.8) badge.style.background='#f44336', badge.style.color='white';
+            else if (s >= 0.5) badge.style.background='#ff9800', badge.style.color='white';
+            else badge.style.background='#4caf50', badge.style.color='white';
+        } catch (err) {
+            document.getElementById('status').textContent = 'error: ' + err.message;
+        }
+    });
+</script>
 </body>
 </html>
